@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="cs">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Matty1000 – cesta ke 1000 kanadským bodům</title>
+  <meta name="description" content="Kolik chybí Martinu Povovi ke 1000 kanadským bodům ve florbale mužů. Každý bod od roku 2002, sezónu po sezóně a tým po týmu.">
+  <meta name="color-scheme" content="light dark">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='13' fill='none' stroke='%230f2236' stroke-width='4'/%3E%3Ccircle cx='16' cy='16' r='5' fill='%23eb6834'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Albert+Sans:wght@400;500;600&family=Big+Shoulders+Display:wght@700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <a class="skip" href="#cesta">Přeskočit na obsah</a>
+
+  <header class="top wrap">
+    <a class="brand" href="#top">Matty1000</a>
+    <nav aria-label="Sekce">
+      <a href="#cesta">Cesta</a>
+      <a href="#sezony">Sezóny</a>
+      <a href="#kariera">Kariéra</a>
+      <a href="#tymy">Týmy</a>
+      <a href="#zapasy">Zápasy</a>
+      <a href="story/">Story</a>
+    </nav>
+  </header>
+
+  <main id="top">
+    <section class="hero wrap" aria-labelledby="h-hero">
+      <div class="hero-head">
+        <h1 id="h-hero" class="count">
+          <span class="num" id="num">…</span>
+          <span class="of">z 1 000 kanadských bodů ve florbale mužů</span>
+        </h1>
+        <div class="hero-copy">
+          <p class="gap" id="gap"></p>
+          <p class="stats" id="stats"></p>
+          <p class="pace" id="pace"></p>
+        </div>
+      </div>
+
+      <p class="grid-note">Každá tečka je jeden bod. Řadí se od prvního v Karlových Varech 2002 a barva ukazuje tým, za který padl. Prázdné tečky na konci ještě čekají.</p>
+      <div class="dots" id="dots"></div>
+      <ul class="legend" id="legend" aria-label="Týmy"></ul>
+    </section>
+
+    <section class="block wrap" id="cesta" aria-labelledby="h-cesta">
+      <h2 id="h-cesta">Cesta k tisícovce</h2>
+      <p class="lede" id="lede-cesta"></p>
+      <figure class="chart" id="line"></figure>
+    </section>
+
+    <section class="block wrap" id="sezony" aria-labelledby="h-sezony">
+      <h2 id="h-sezony">Sezónu po sezóně</h2>
+      <p class="lede" id="lede-sezony"></p>
+      <ul class="key" aria-label="Legenda">
+        <li><i class="sw sw-g"></i>Góly</li>
+        <li><i class="sw sw-a"></i>Asistence</li>
+      </ul>
+      <figure class="chart" id="bars"></figure>
+      <ul class="key ev-key" id="ev-key" aria-label="Události v kariéře"></ul>
+    </section>
+
+    <section class="block wrap" id="kariera" aria-labelledby="h-kariera">
+      <h2 id="h-kariera">Kariéra v týmech</h2>
+      <p class="lede" id="lede-kariera"></p>
+      <div class="tl-wrap" id="tl-wrap"><div class="tl" id="timeline"></div></div>
+    </section>
+
+    <section class="block wrap" id="tymy" aria-labelledby="h-tymy">
+      <h2 id="h-tymy">Týmy</h2>
+      <p class="lede">Body ve všech mužských soutěžích, které jsem za daný klub odehrál: ligy, přebory i poháry, A i B týmy.</p>
+      <ol class="clubs" id="clubs"></ol>
+      <h3>Podle kategorie</h3>
+      <dl class="records" id="cats"></dl>
+    </section>
+
+    <section class="block wrap" id="zapasy" aria-labelledby="h-zapasy">
+      <h2 id="h-zapasy">Zápasy, které vyčnívají</h2>
+      <dl class="records" id="records"></dl>
+
+      <h3>Poslední zápasy</h3>
+      <dl class="records" id="latest"></dl>
+      <p class="lede" style="margin-top:28px"><a href="story/">Postup k tisícovce jako Instagram story</a>. Ke stažení: <a href="story/export/reel-progress.mp4">Reel (MP4)</a>, slidy <a href="story/export/story-1.png">1</a>, <a href="story/export/story-2.png">2</a>, <a href="story/export/story-3.png">3</a> a <a href="story/export/story-4.png">4</a> (PNG).</p>
+
+      <h3>Hattricky podle sezón</h3>
+      <figure class="chart chart-short" id="hat"></figure>
+
+      <details class="more">
+        <summary>Všechny zápasy se 6 a více body</summary>
+        <div class="table-wrap"><table id="t-big"></table></div>
+      </details>
+      <details class="more">
+        <summary>Všechny hattricky</summary>
+        <div class="table-wrap"><table id="t-hat"></table></div>
+      </details>
+    </section>
+
+    <section class="block wrap" id="poznamky" aria-labelledby="h-poznamky">
+      <h2 id="h-poznamky">Poznámky k datům</h2>
+      <p class="lede" id="method"></p>
+      <ul class="notes" id="notes"></ul>
+      <details class="more">
+        <summary>Všechny sezóny v tabulce</summary>
+        <div class="table-wrap"><table id="t-seasons"></table></div>
+      </details>
+    </section>
+  </main>
+
+  <footer class="wrap foot">
+    <p id="foot"></p>
+  </footer>
+
+  <div class="tip" id="tip" role="presentation" hidden></div>
+
+  <script src="data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

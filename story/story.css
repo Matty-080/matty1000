@@ -1,0 +1,111 @@
+:root {
+  --bg: #0d1721;
+  --panel: #14202c;
+  --ink: #eaf0f6;
+  --ink-2: #b4c1cf;
+  --muted: #8d9db0;
+  --line: #29394a;
+  --accent: #eb6834;
+  --c-hurrican: #3987e5;
+  --c-sokol: #d95926;
+  --c-ftc: #199e70;
+  --c-spv: #c98500;
+  --c-litolica: #d55181;
+  --display: "Big Shoulders Display", "Arial Narrow", "Helvetica Neue", Arial, sans-serif;
+  --text: "Albert Sans", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+}
+
+* { box-sizing: border-box; }
+html, body { margin: 0; height: 100%; background: #000; overflow: hidden; }
+body { color: var(--ink); font: 500 36px/1.35 var(--text); -webkit-font-smoothing: antialiased; }
+
+.viewer { position: fixed; inset: 0; display: grid; place-items: center; }
+.stage { width: 1080px; height: 1920px; position: absolute; left: 0; top: 0; transform-origin: 0 0; background: var(--bg); overflow: hidden; }
+
+.bars { position: absolute; z-index: 3; top: max(10px, env(safe-area-inset-top)); left: 50%; display: flex; gap: 5px; width: min(100vw, calc(100vh * 9 / 16)); padding: 0 10px; transform: translateX(-50%); }
+.bars i { flex: 1; height: 3px; border-radius: 2px; background: rgba(255, 255, 255, .28); overflow: hidden; }
+.bars i b { display: block; height: 100%; width: 0; background: #fff; }
+.bars i.done b { width: 100%; }
+.zone { position: absolute; z-index: 2; top: 0; bottom: 0; width: 34%; border: 0; background: transparent; cursor: pointer; -webkit-tap-highlight-color: transparent; }
+.zone.prev { left: 0; }
+.zone.next { right: 0; width: 66%; }
+.back { position: absolute; z-index: 3; left: 14px; bottom: calc(14px + env(safe-area-inset-bottom)); font: 600 14px var(--text); color: rgba(255, 255, 255, .55); text-decoration: none; padding: 6px 10px; }
+.back:hover { color: #fff; }
+
+body.export .bars, body.export .zone, body.export .back { display: none; }
+body.export .viewer { position: static; display: block; }
+
+/* ---------- slide ---------- */
+.slide { position: absolute; inset: 0; padding: 0 70px; display: none; }
+.slide.on { display: block; }
+
+.brand-row { position: absolute; left: 70px; right: 70px; top: 232px; display: flex; justify-content: space-between; align-items: baseline; }
+.brand { font: 800 58px/1 var(--display); letter-spacing: .03em; }
+.brand i { font-style: normal; color: var(--accent); }
+.stamp { font: 500 30px/1 var(--text); color: var(--muted); }
+
+.kicker { font: 800 50px/1 var(--display); letter-spacing: .12em; text-transform: uppercase; color: var(--accent); }
+.display { font-family: var(--display); font-weight: 900; font-variant-numeric: tabular-nums; letter-spacing: -.01em; }
+
+/* ---------- 1: progress ---------- */
+#s1 .num { position: absolute; left: 62px; top: 312px; font-size: 470px; line-height: .8; padding-top: 30px; }
+#s1 .of { position: absolute; left: 70px; top: 760px; font: 700 66px/1 var(--display); color: var(--ink-2); letter-spacing: .01em; }
+#s1 .dots { position: absolute; left: 60px; top: 870px; }
+#s1 .dots svg { display: block; }
+#s1 .legend { position: absolute; left: 70px; right: 70px; top: 1490px; display: flex; justify-content: space-between; font: 600 27px/1 var(--text); color: var(--ink-2); }
+#s1 .legend span { display: inline-flex; align-items: center; gap: 10px; }
+#s1 .legend i { width: 20px; height: 20px; border-radius: 50%; }
+#s1 .left { position: absolute; left: 70px; right: 70px; top: 1548px; display: flex; align-items: baseline; gap: 28px; }
+#s1 .left b { font: 900 150px/.9 var(--display); color: var(--accent); }
+#s1 .left span { font: 800 72px/1 var(--display); letter-spacing: .01em; }
+#s1 .left { transition: opacity .5s; }
+
+/* ---------- 2: naposledy ---------- */
+#s2 .kicker { position: absolute; left: 70px; top: 330px; }
+#s2 .date { position: absolute; left: 70px; top: 392px; font: 800 100px/1 var(--display); letter-spacing: .005em; }
+#s2 .hero-card { position: absolute; left: 70px; right: 70px; top: 540px; height: 730px; border-radius: 36px; background: var(--panel); border: 2px solid var(--line); padding: 48px 56px; overflow: hidden; }
+#s2 .hero-card::before { content: ""; position: absolute; inset: 0 auto 0 0; width: 16px; background: var(--accent); }
+#s2 .big { font-size: 440px; line-height: .8; padding-top: 22px; margin-left: -6px; }
+#s2 .big small { font: 800 110px/1 var(--display); letter-spacing: .02em; margin-left: 20px; color: var(--ink-2); }
+#s2 .split { margin-top: 36px; font: 800 78px/1 var(--display); }
+#s2 .split em { font-style: normal; color: var(--accent); }
+#s2 .score { position: absolute; right: 56px; top: 56px; text-align: right; }
+#s2 .score b { display: block; font: 900 190px/.85 var(--display); }
+#s2 .score span { display: block; margin-top: 16px; font: 500 36px/1.25 var(--text); color: var(--ink-2); }
+#s2 .score span strong { display: block; color: var(--ink); font-weight: 600; font-size: 40px; }
+#s2 .tags { position: absolute; left: 56px; bottom: 44px; display: flex; gap: 16px; }
+.tag { display: inline-block; padding: 12px 24px; border-radius: 40px; background: var(--accent); color: #0d1721; font: 800 34px/1 var(--display); letter-spacing: .06em; text-transform: uppercase; }
+.tag.ghost { background: transparent; border: 2px solid var(--accent); color: var(--accent); }
+#s2 .small-card { position: absolute; left: 70px; right: 70px; top: 1310px; height: 170px; border-radius: 36px; background: var(--panel); border: 2px solid var(--line); padding: 34px 56px; display: flex; align-items: center; justify-content: space-between; }
+#s2 .small-card .n { font: 900 150px/.8 var(--display); }
+#s2 .small-card .n small { font: 800 56px/1 var(--display); margin-left: 12px; color: var(--ink-2); }
+#s2 .small-card .t { text-align: right; font: 500 36px/1.3 var(--text); color: var(--ink-2); }
+#s2 .small-card .t b { display: block; color: var(--ink); font-weight: 600; font-size: 40px; }
+#s2 .delta { position: absolute; left: 70px; right: 70px; top: 1540px; display: flex; align-items: baseline; gap: 24px; font: 800 84px/1 var(--display); }
+#s2 .delta em { font-style: normal; color: var(--accent); }
+#s2 .delta span { color: var(--muted); font-size: 58px; }
+
+/* ---------- 3: cesta ---------- */
+#s3 .kicker { position: absolute; left: 70px; top: 330px; }
+#s3 h2 { position: absolute; left: 70px; top: 392px; margin: 0; font: 900 120px/.95 var(--display); letter-spacing: -.005em; }
+#s3 .chart { position: absolute; left: 0; top: 650px; }
+#s3 .caption { position: absolute; left: 70px; right: 70px; top: 1580px; font: 500 38px/1.35 var(--text); color: var(--ink-2); }
+#s3 .caption b { color: var(--ink); font-weight: 600; }
+
+/* ---------- 4: týmy ---------- */
+#s4 .kicker { position: absolute; left: 70px; top: 330px; }
+#s4 h2 { position: absolute; left: 70px; top: 392px; margin: 0; font: 900 120px/.95 var(--display); }
+#s4 .clubs { position: absolute; left: 70px; right: 70px; top: 590px; margin: 0; padding: 0; list-style: none; display: grid; gap: 30px; }
+#s4 .club { display: grid; grid-template-columns: 116px 1fr auto; gap: 8px 28px; align-items: center; }
+#s4 .badge { width: 116px; height: 116px; border-radius: 28px; background: #fff; border: 8px solid var(--c); display: grid; place-items: center; overflow: hidden; }
+#s4 .badge img { width: 80%; height: 80%; object-fit: contain; }
+#s4 .name { font: 700 40px/1.1 var(--text); }
+#s4 .sub { font: 500 28px/1.2 var(--text); color: var(--muted); margin-top: 6px; }
+#s4 .pts { font: 900 96px/.9 var(--display); }
+#s4 .meter { grid-column: 2 / 4; height: 18px; border-radius: 9px; background: var(--panel); overflow: hidden; margin-top: -2px; }
+#s4 .meter i { display: block; height: 100%; border-radius: 9px; background: var(--c); }
+#s4 .totals { position: absolute; left: 70px; right: 70px; top: 1470px; display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; }
+#s4 .totals div { border-radius: 28px; background: var(--panel); border: 2px solid var(--line); padding: 26px 8px 22px; text-align: center; }
+#s4 .totals b { display: block; font: 900 84px/.9 var(--display); }
+#s4 .totals span { display: block; margin-top: 8px; font: 500 26px/1.1 var(--text); color: var(--muted); }
+#s4 .cta { position: absolute; left: 70px; right: 70px; top: 1645px; text-align: center; font: 700 34px/1 var(--text); color: var(--ink-2); }
