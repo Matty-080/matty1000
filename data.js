@@ -910,8 +910,8 @@ window.DATA = {
    "team": "Litolica Lisboa 99",
    "club": "litolica",
    "result": "",
-   "gp": 4,
-   "g": 3,
+   "gp": 6,
+   "g": 7,
    "a": 2,
    "pim": 0,
    "counted": true,
@@ -1476,5 +1476,5 @@ window.DATA = {
   },
   "match500": "https://www.ceskyflorbal.cz/match/detail/default/985916"
  },
- "generated": "2026-12-07"
+ "generated": "2026-12-13"
 };
