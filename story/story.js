@@ -35,10 +35,6 @@
     seasons.push({ y, label: seasonLabel(y), rows, cum });
   }
 
-  const latest = (D.latest || []).map((m) => ({ ...m, pts: m.g + m.a }));
-  const latestSum = sum(latest, "pts");
-  const hero = latest.slice().sort((a, b) => b.pts - a.pts)[0];
-  const others = latest.filter((m) => m !== hero);
   const stampDate = D.generated ? dateCz(D.generated) : "";
 
   /* ---------- společné prvky ---------- */
@@ -87,31 +83,51 @@
     leftEl.style.opacity = p >= 1 ? 1 : Math.max(0, (p - 0.85) / 0.15).toFixed(2);
   }
 
-  /* ---------- 2: naposledy ---------- */
-  function heroTags(m) {
-    const tags = [];
-    if (m.g >= 3) tags.push(`<span class="tag">Hattrick</span>`);
-    const sameBig = (D.bigGames[String(m.pts)] || []);
-    if (sameBig.length === 1 && sameBig[0].url === m.url) tags.push(`<span class="tag ghost">První ${m.pts} bodů v kariéře</span>`);
-    return tags.join("");
-  }
-  function slideLatest() {
-    const small = others[0];
+  /* ---------- 2: sezóna po sezóně ---------- */
+  function slideSeasons() {
+    const W = 1080, H = 860, m = { l: 150, r: 70, t: 60, b: 70 };
+    const iw = W - m.l - m.r, ih = H - m.t - m.b, n = seasons.length;
+    const perSeason = seasons.map((se) => sum(se.rows, "pts"));
+    const peak = Math.max(...perSeason);
+    const peakIdx = perSeason.indexOf(peak);
+    const ymax = Math.ceil(peak / 25) * 25;
+    const slot = iw / n, barW = slot * 0.7;
+    const Y = (v) => m.t + ih * (1 - v / ymax);
+    const font = 'font-family="Albert Sans, sans-serif"';
+    let svg = `<svg class="chart" width="${W}" height="${H}" viewBox="0 0 ${W} ${H}">`;
+    for (let v = 0; v <= ymax; v += 25) {
+      svg += `<line x1="${m.l}" x2="${W - m.r}" y1="${Y(v)}" y2="${Y(v)}" stroke="#29394a" stroke-width="2"/>`;
+      svg += `<text x="${m.l - 22}" y="${Y(v) + 12}" text-anchor="end" fill="#8d9db0" font-size="34" ${font}>${v}</text>`;
+    }
+    seasons.forEach((se, i) => {
+      const x = m.l + slot * i + (slot - barW) / 2;
+      let acc = 0;
+      CLUBS.forEach((club) => {
+        const pts = sum(se.rows.filter((r) => r.club === club), "pts");
+        if (!pts) return;
+        svg += `<rect x="${x.toFixed(1)}" y="${Y(acc + pts).toFixed(1)}" width="${barW.toFixed(1)}" height="${(Y(acc) - Y(acc + pts)).toFixed(1)}" fill="${CLUB_COLOR[club]}"/>`;
+        acc += pts;
+      });
+      if (se.y % 5 === 0) svg += `<text x="${(x + barW / 2).toFixed(1)}" y="${H - 20}" text-anchor="middle" fill="#8d9db0" font-size="32" ${font}>${se.y}</text>`;
+    });
+    [peakIdx, n - 1].forEach((i) => {
+      const x = m.l + slot * i + slot / 2;
+      const labelTop = Math.max(...perSeason.slice(Math.max(0, i - 1), i + 2));
+      const labelY = Y(labelTop) - 16;
+      if (labelTop > perSeason[i]) svg += `<line x1="${x.toFixed(1)}" x2="${x.toFixed(1)}" y1="${labelY + 8}" y2="${Y(perSeason[i]) - 6}" stroke="#eaf0f6" stroke-width="3"/>`;
+      svg += `<text x="${x.toFixed(1)}" y="${labelY}" text-anchor="middle" fill="#eaf0f6" font-size="58" font-weight="900" font-family="Big Shoulders Display, sans-serif">${perSeason[i]}</text>`;
+    });
+    svg += `</svg>`;
+    const legend = CLUBS.map((k) => `<span><i style="background:${CLUB_COLOR[k]}"></i>${esc(CLUB_SHORT[k])}</span>`).join("");
+    const cur = seasons[n - 1];
+    const curGames = sum(cur.rows, "gp");
     return `<section class="slide" id="s2">
       ${header()}
-      <div class="kicker">Naposledy</div>
-      <div class="date">${dateCz(hero.date)}</div>
-      <div class="hero-card">
-        <div class="big display">${hero.pts}<small>${plural(hero.pts, "bod", "body", "bodů")}</small></div>
-        <div class="split"><em>${hero.g}</em> ${plural(hero.g, "gól", "góly", "gólů")} + <em>${hero.a}</em> ${plural(hero.a, "asistence", "asistence", "asistencí")}</div>
-        <div class="score"><b class="display">${esc(hero.score)}</b><span>vs.<strong>${esc(hero.opponent)}</strong></span></div>
-        <div class="tags">${heroTags(hero)}</div>
-      </div>
-      ${small ? `<div class="small-card">
-        <div class="n display">${small.pts}<small>${plural(small.pts, "bod", "body", "bodů")}</small></div>
-        <div class="t"><b>${esc(small.opponent)} ${esc(small.score)}</b>${small.g} G + ${small.a} A${small.note ? `, ${esc(small.note)}` : ""}</div>
-      </div>` : ""}
-      <div class="delta"><em>+${latestSum}</em> ${plural(latestSum, "bod", "body", "bodů")}<span>${fmt(total.pts - latestSum)} → ${fmt(total.pts)}</span></div>
+      <div class="kicker">Body za sezónu</div>
+      <h2>Sezóna po sezóně</h2>
+      ${svg}
+      <div class="legend">${legend}</div>
+      <p class="caption">Nejlepší byla sezóna <b>${seasons[peakIdx].label}</b> s <b>${points(peak)}</b>. Letos jsem zatím za <b>${curGames} ${plural(curGames, "zápas", "zápasy", "zápasů")}</b> přidal <b>${points(perSeason[n - 1])}</b>.</p>
     </section>`;
   }
 
@@ -160,6 +176,31 @@
     </section>`;
   }
 
+  /* ---------- 4: hattricky ---------- */
+  const seasonOfDate = (iso) => { const [y, mo] = iso.split("-").map(Number); return mo < 7 ? y - 1 : y; };
+  function slideHattricks() {
+    const hats = D.hattricks.slice().sort((a, b) => a.date.localeCompare(b.date));
+    const newest = hats[hats.length - 1];
+    const firstY = seasonOfDate(hats[0].date);
+    const bySeason = [];
+    for (let y = firstY; y <= y1; y++) bySeason.push({ y, list: hats.filter((h) => seasonOfDate(h.date) === y) });
+    const rows = bySeason.map(({ y, list }) => `<li${list.length ? "" : ' class="none"'}>
+        <span class="yr">${seasonLabel(y)}</span>
+        <span class="balls">${list.map((h) => `<i class="g${h.g}${h === newest ? " new" : ""}">${h.g}</i>`).join("")}</span>
+        <span class="cnt display">${list.length || ""}</span>
+      </li>`).join("");
+    const countOf = (g) => hats.filter((h) => h.g === g).length;
+    const legend = [[3, "tři góly"], [4, "čtyři góly"], [5, "pět gólů"]].map(([g, word]) => `<span><i class="g${g}">${g}</i>${countOf(g)}× ${word}</span>`).join("")
+      + `<span><i class="g3 new"></i>poslední</span>`;
+    return `<section class="slide" id="s5">
+      ${header()}
+      <div class="kicker">${hats.length} hattricků</div>
+      <h2>Tři góly a víc</h2>
+      <ul class="hats">${rows}</ul>
+      <div class="hat-legend">${legend}</div>
+    </section>`;
+  }
+
   /* ---------- 4: týmy ---------- */
   function slideTeams() {
     const data = CLUBS.map((k) => {
@@ -189,7 +230,7 @@
   }
 
   /* ---------- viewer ---------- */
-  const slideBuilders = [slideProgress, slideLatest, slideJourney, slideTeams];
+  const slideBuilders = [slideProgress, slideSeasons, slideJourney, slideHattricks, slideTeams];
   const stage = document.getElementById("stage");
   stage.innerHTML = slideBuilders.map((f) => f()).join("");
   const slides = [...stage.querySelectorAll(".slide")];
