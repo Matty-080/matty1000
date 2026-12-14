@@ -108,4 +108,3 @@ body.export .viewer { position: static; display: block; }
 #s4 .totals div { border-radius: 28px; background: var(--panel); border: 2px solid var(--line); padding: 26px 8px 22px; text-align: center; }
 #s4 .totals b { display: block; font: 900 84px/.9 var(--display); }
 #s4 .totals span { display: block; margin-top: 8px; font: 500 26px/1.1 var(--text); color: var(--muted); }
-#s4 .cta { position: absolute; left: 70px; right: 70px; top: 1645px; text-align: center; font: 700 34px/1 var(--text); color: var(--ink-2); }

@@ -6,7 +6,6 @@
   const CLUBS = Object.keys(D.clubs);
   const CLUB_COLOR = { hurrican: "#3987e5", sokol: "#d95926", ftc: "#199e70", spv: "#c98500", litolica: "#d55181" };
   const CLUB_SHORT = { hurrican: "Hurrican", sokol: "Sokol", ftc: "FTC", spv: "SPV", litolica: "Litolica" };
-  const SITE_URL = "matty-080.github.io/matty1000";
   const SLIDE_MS = 7000;
   const FILL_MS = 4200;
 
@@ -186,7 +185,6 @@
         <div><b class="display">${fmt(total.gp)}</b><span>zápasů</span></div>
         <div><b class="display">${hats}</b><span>hattricků</span></div>
       </div>
-      <div class="cta">${SITE_URL}</div>
     </section>`;
   }
 
